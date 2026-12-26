@@ -1,0 +1,8 @@
+{
+  "template": "invoice-01",
+  "data": {
+    "customer": "David",
+    "amount": 299,
+    "currency": "USD"
+  }
+}

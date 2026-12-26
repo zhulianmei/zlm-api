@@ -1,0 +1,96 @@
+{
+  "name": "Review share card",
+  "nodes": [
+    {
+      "name": "Start",
+      "id": "d3857ba9-cde6-4e44-ace9-9b61a905587b",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Sample data",
+      "id": "28731fab-06cf-40db-b187-a85b0b864ae2",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"quote\": \"The report arrived before our morning meeting.\",\n  \"author\": \"Alex Chen\"\n}",
+        "options": {}
+      }
+    },
+    {
+      "name": "Generate image",
+      "id": "fa1af489-a99c-46c1-a936-5266a058301e",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://html-to-pdf-and-image.p.rapidapi.com/v1/template-to-image",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "html-to-pdf-and-image.p.rapidapi.com"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { template: 'quote-01', data: { quote: $json.quote, author: $json.author }, format: 'png', device_scale_factor: 1 } }}",
+        "options": {
+          "timeout": 35000,
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Sample data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample data": {
+      "main": [
+        [
+          {
+            "node": "Generate image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

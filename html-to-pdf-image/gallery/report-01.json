@@ -1,0 +1,8 @@
+{
+  "template": "report-01",
+  "data": {
+    "title": "Monthly report",
+    "summary": "All systems operational",
+    "period": "December"
+  }
+}

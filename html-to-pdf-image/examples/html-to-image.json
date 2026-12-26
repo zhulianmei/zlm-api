@@ -1,0 +1,9 @@
+{
+  "html": "<style>body{margin:0;background:linear-gradient(120deg,#10214a,#114e62);color:white;font:32px Arial}main{margin:72px;padding:54px;border:2px solid #62dfcb;border-radius:36px}b{color:#83f5d9;letter-spacing:5px}h1{font-size:80px;margin:50px 0 24px}p{color:#cfecff}footer{margin-top:64px;font-size:26px}</style><main><b>ORDER #1042</b><h1>Payment received</h1><p>USD 299.00 &middot; Paid in full</p><footer>Thank you, David.</footer></main>",
+  "format": "png",
+  "width": 1200,
+  "height": 630,
+  "device_scale_factor": 1,
+  "resource_mode": "inline",
+  "output": "json"
+}

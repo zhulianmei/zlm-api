@@ -1,0 +1,8 @@
+{
+  "template": "receipt-01",
+  "data": {
+    "customer": "Mei",
+    "amount": 99,
+    "currency": "USD"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "template": "notification-01",
+  "data": {
+    "title": "Backup completed",
+    "message": "24 databases verified",
+    "status": "OK"
+  }
+}

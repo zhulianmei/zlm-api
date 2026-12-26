@@ -1,0 +1,128 @@
+{
+  "name": "Invoice email",
+  "nodes": [
+    {
+      "name": "Start",
+      "id": "3fc51f13-2173-4e01-9c17-e46f2e3abfc8",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Sample data",
+      "id": "babf95b8-316c-4937-aa81-52e26aa6c85f",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"customer\": \"Alex Chen\",\n  \"amount\": 299,\n  \"currency\": \"USD\"\n}",
+        "options": {}
+      }
+    },
+    {
+      "name": "Generate pdf",
+      "id": "feab597f-0a41-411f-9707-bcfb82f14c4a",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://html-to-pdf-and-image.p.rapidapi.com/v1/template-to-pdf",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "html-to-pdf-and-image.p.rapidapi.com"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { template: 'invoice-01', data: { customer: $json.customer, amount: $json.amount, currency: $json.currency } } }}",
+        "options": {
+          "timeout": 35000,
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Mail attachment",
+      "id": "14e7c1a5-72db-4584-9c4c-82d179c8ae7f",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        720,
+        300
+      ],
+      "parameters": {
+        "fromEmail": "sender@example.invalid",
+        "toEmail": "recipient@example.invalid",
+        "subject": "Your invoice",
+        "emailFormat": "text",
+        "text": "Your invoice is attached as a PDF.",
+        "options": {
+          "fileAttachments": "data",
+          "appendAttribution": false
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Sample data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample data": {
+      "main": [
+        [
+          {
+            "node": "Generate pdf",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate pdf": {
+      "main": [
+        [
+          {
+            "node": "Mail attachment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

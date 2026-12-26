@@ -1,0 +1,8 @@
+{
+  "template": "certificate-01",
+  "data": {
+    "name": "Lin Wei",
+    "course": "Data Engineering",
+    "date": "2026-12-15"
+  }
+}

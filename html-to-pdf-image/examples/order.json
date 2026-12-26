@@ -1,0 +1,5 @@
+{
+  "customer": "Harper & Finch",
+  "items": [["Editing", 3, "19.95"], ["Delivery", 1, "5.00"]],
+  "tax_rate": "0.10"
+}

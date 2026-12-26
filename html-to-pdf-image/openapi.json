@@ -1,0 +1,1731 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "HTML to PDF and Image",
+    "version": "1.2.0",
+    "description": "Send static HTML or built-in template data. Receive a file or Base64 JSON. JavaScript is disabled. Requests are limited to 1 MiB and responses to 5 MiB."
+  },
+  "paths": {
+    "/v1/templates": {
+      "get": {
+        "tags": [
+          "TEMPLATES"
+        ],
+        "summary": "List templates by output type",
+        "operationId": "list_templates",
+        "parameters": [
+          {
+            "name": "output_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "title": "Output Type",
+              "type": "string",
+              "nullable": true,
+              "enum": [
+                "image",
+                "pdf"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TemplateSummary"
+                  }
+                },
+                "examples": {
+                  "default": {
+                    "value": [
+                      {
+                        "id": "invoice-01",
+                        "name": "Simple invoice",
+                        "description": "Show a customer and total due. For line items, use the HTML invoice example.",
+                        "output_type": "pdf"
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Server-Ms": {
+                "schema": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "504": {
+            "$ref": "#/components/responses/Error504"
+          }
+        },
+        "description": "Filter by pdf or image. Use a returned id with get_template."
+      }
+    },
+    "/v1/templates/{id}": {
+      "get": {
+        "tags": [
+          "TEMPLATES"
+        ],
+        "summary": "Get a template schema and example",
+        "operationId": "get_template",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id",
+              "enum": [
+                "invoice-01",
+                "receipt-01",
+                "certificate-01",
+                "report-01",
+                "social-01",
+                "quote-01",
+                "product-01",
+                "notification-01"
+              ]
+            }
+          },
+          {
+            "name": "include_html",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Html"
+            },
+            "description": "Include a ready-to-send HTML request and its endpoint."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateDetail"
+                },
+                "examples": {
+                  "default": {
+                    "value": {
+                      "id": "invoice-01",
+                      "name": "Simple invoice",
+                      "description": "Show a customer and total due. For line items, use the HTML invoice example.",
+                      "output_type": "pdf",
+                      "endpoint": "/v1/template-to-pdf",
+                      "data_schema": {
+                        "type": "object",
+                        "required": [
+                          "customer",
+                          "amount",
+                          "currency"
+                        ],
+                        "properties": {
+                          "customer": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 600
+                          },
+                          "amount": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000000000,
+                            "multipleOf": 0.01
+                          },
+                          "currency": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 600,
+                            "pattern": "^[A-Z]{3}$"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "example_request": {
+                        "template": "invoice-01",
+                        "data": {
+                          "customer": "David",
+                          "amount": 299,
+                          "currency": "USD"
+                        }
+                      }
+                    }
+                  },
+                  "include_html": {
+                    "summary": "With include_html=true",
+                    "value": {
+                      "id": "invoice-01",
+                      "name": "Simple invoice",
+                      "description": "Show a customer and total due. For line items, use the HTML invoice example.",
+                      "output_type": "pdf",
+                      "endpoint": "/v1/template-to-pdf",
+                      "data_schema": {
+                        "type": "object",
+                        "required": [
+                          "customer",
+                          "amount",
+                          "currency"
+                        ],
+                        "properties": {
+                          "customer": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 600
+                          },
+                          "amount": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000000000,
+                            "multipleOf": 0.01
+                          },
+                          "currency": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 600,
+                            "pattern": "^[A-Z]{3}$"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "example_request": {
+                        "template": "invoice-01",
+                        "data": {
+                          "customer": "David",
+                          "amount": 299,
+                          "currency": "USD"
+                        }
+                      },
+                      "html_endpoint": "/v1/html-to-pdf",
+                      "html_example_request": {
+                        "paper_format": "A4",
+                        "landscape": false,
+                        "print_background": true,
+                        "margin": 12,
+                        "html": "<!doctype html><meta charset=\"utf-8\">\n<style>\n*{box-sizing:border-box} body{margin:0;font-family:\"Liberation Sans\",\"Noto Sans CJK SC\",sans-serif;color:#162d42}\nmain{background:#f3f6f5;border-top:10px solid #008377;padding:9%;overflow-wrap:anywhere}\nsmall{font-weight:bold;text-transform:uppercase;letter-spacing:.18em;color:#008377}\nh1{font-size:32pt;letter-spacing:-.035em}p{line-height:1.55;white-space:pre-wrap}\nb{display:block;font-size:25pt;margin-top:10%}hr{border:0;border-top:1px solid #b7c8ca;margin:30px 0}\n.certificate{text-align:center;border:4px double #9a813c;background:#fffaf2;padding:20% 8%}\n.receipt{background:white;border:2px dashed #bccccc}\n.report{border-left:10px solid #008377;border-top:none}\n.image{background:linear-gradient(125deg,#102438,#145760);color:white;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:7vw;border:0}\n.image h1{font-size:5.2vw;line-height:1.12;margin:3vw 0}.image small{color:#93e3cf;font-size:1.8vw}.image p{font-size:2.4vw;margin:0}\n.quote{background:#292450;font-family:serif}.product{padding-right:46%;background:#1e282a}.product img{position:absolute;right:6vw;width:33vw;height:70vh;object-fit:contain}\n.notification{background:#15243c;border-left:2vw solid #35d5a4}\n</style>\n<main class=\"pdf invoice\">\n\n<small>invoice</small><h1>Amount due</h1>\n<hr><p>Bill to · David</p><b>USD 299.00</b>\n\n</main>"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Server-Ms": {
+                "schema": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "504": {
+            "$ref": "#/components/responses/Error504"
+          }
+        },
+        "description": "Use example_request with endpoint. Set include_html=true to edit the layout and send html_example_request to html_endpoint."
+      }
+    },
+    "/v1/html-to-pdf": {
+      "post": {
+        "tags": [
+          "PDF"
+        ],
+        "summary": "Render HTML as PDF",
+        "operationId": "html_to_pdf",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HtmlPdf"
+              },
+              "example": {
+                "html": "<style>body{font:16px Arial;color:#173052}table{width:100%;border-collapse:collapse}th,td{padding:12px;text-align:right;border-bottom:1px solid #ccd6e0}th:first-child,td:first-child{text-align:left}thead,tfoot{background:#edf4ff}</style><h1>Invoice #1042</h1><p>Bill to David</p><table><thead><tr><th>Item</th><th>Qty</th><th>Unit (USD)</th><th>Amount</th></tr></thead><tbody><tr><td>Design</td><td>2</td><td>120.00</td><td>240.00</td></tr><tr><td>Hosting</td><td>1</td><td>59.00</td><td>59.00</td></tr></tbody><tfoot><tr><th colspan='3'>Total due</th><th>USD 299.00</th></tr></tfoot></table>",
+                "paper_format": "A4",
+                "margin": 18,
+                "resource_mode": "inline"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PdfResult"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Server-Ms": {
+                "schema": {
+                  "type": "number"
+                }
+              },
+              "X-Pages": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "X-Asset-Count": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "X-Asset-Failed": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "X-Doc-Warnings": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Wait-Ms": {
+                "schema": {
+                  "type": "number"
+                }
+              },
+              "Content-Disposition": {
+                "description": "Binary responses only.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "504": {
+            "$ref": "#/components/responses/Error504"
+          }
+        },
+        "description": "Send static HTML and CSS, including any edits to a template example. Set output to json for Base64. Check warnings before distributing a file. A repeated successful request may consume quota again."
+      }
+    },
+    "/v1/html-to-image": {
+      "post": {
+        "tags": [
+          "IMAGE"
+        ],
+        "summary": "Render HTML as PNG, JPEG or WebP",
+        "operationId": "html_to_image",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HtmlImage"
+              },
+              "example": {
+                "html": "<style>body{margin:0;background:linear-gradient(120deg,#10214a,#114e62);color:white;font:32px Arial}main{margin:72px;padding:54px;border:2px solid #62dfcb;border-radius:36px}b{color:#83f5d9;letter-spacing:5px}h1{font-size:80px;margin:50px 0 24px}p{color:#cfecff}footer{margin-top:64px;font-size:26px}</style><main><b>ORDER #1042</b><h1>Payment received</h1><p>USD 299.00 &middot; Paid in full</p><footer>Thank you, David.</footer></main>",
+                "format": "png",
+                "width": 1200,
+                "height": 630,
+                "device_scale_factor": 1,
+                "resource_mode": "inline"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImageResult"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Server-Ms": {
+                "schema": {
+                  "type": "number"
+                }
+              },
+              "X-Width": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "X-Height": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "X-Asset-Count": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "X-Asset-Failed": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "X-Doc-Warnings": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Wait-Ms": {
+                "schema": {
+                  "type": "number"
+                }
+              },
+              "Content-Disposition": {
+                "description": "Binary responses only.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "504": {
+            "$ref": "#/components/responses/Error504"
+          }
+        },
+        "description": "Send static HTML and CSS, including any edits to a template example. Set output to json for Base64. Check warnings before distributing a file. A repeated successful request may consume quota again."
+      }
+    },
+    "/v1/template-to-pdf": {
+      "post": {
+        "tags": [
+          "PDF"
+        ],
+        "summary": "Render JSON template data as PDF",
+        "operationId": "template_to_pdf",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplatePdf"
+              },
+              "example": {
+                "template": "invoice-01",
+                "data": {
+                  "customer": "David",
+                  "amount": 299,
+                  "currency": "USD"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PdfResult"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Server-Ms": {
+                "schema": {
+                  "type": "number"
+                }
+              },
+              "X-Pages": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "X-Asset-Count": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "X-Asset-Failed": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "X-Doc-Warnings": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Wait-Ms": {
+                "schema": {
+                  "type": "number"
+                }
+              },
+              "Content-Disposition": {
+                "description": "Binary responses only.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "504": {
+            "$ref": "#/components/responses/Error504"
+          }
+        },
+        "description": "Send a template ID and JSON data matching its data_schema. Set output to json for Base64. Check warnings before distributing a file. A repeated successful request may consume quota again."
+      }
+    },
+    "/v1/template-to-image": {
+      "post": {
+        "tags": [
+          "IMAGE"
+        ],
+        "summary": "Render JSON template data as PNG, JPEG or WebP",
+        "operationId": "template_to_image",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateImage"
+              },
+              "example": {
+                "template": "social-01",
+                "data": {
+                  "title": "Build better workflows",
+                  "subtitle": "Automation Lab"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImageResult"
+                }
+              }
+            },
+            "headers": {
+              "X-Request-Id": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Server-Ms": {
+                "schema": {
+                  "type": "number"
+                }
+              },
+              "X-Width": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "X-Height": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "X-Asset-Count": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "X-Asset-Failed": {
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "X-Doc-Warnings": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Wait-Ms": {
+                "schema": {
+                  "type": "number"
+                }
+              },
+              "Content-Disposition": {
+                "description": "Binary responses only.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "502": {
+            "$ref": "#/components/responses/Error502"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "504": {
+            "$ref": "#/components/responses/Error504"
+          }
+        },
+        "description": "Send a template ID and JSON data matching its data_schema. Set output to json for Base64. Check warnings before distributing a file. A repeated successful request may consume quota again."
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HtmlImage": {
+        "properties": {
+          "output": {
+            "type": "string",
+            "enum": [
+              "binary",
+              "json"
+            ],
+            "title": "Output",
+            "default": "binary",
+            "description": "Return the file directly or wrap it in Base64 JSON. The 5 MiB limit includes JSON overhead."
+          },
+          "strict_resources": {
+            "type": "boolean",
+            "title": "Strict Resources",
+            "default": false,
+            "description": "Reject detected resource failures with 422. Otherwise inspect X-Doc-Warnings or warnings."
+          },
+          "resource_mode": {
+            "type": "string",
+            "enum": [
+              "inline",
+              "public"
+            ],
+            "title": "Resource Mode",
+            "default": "public",
+            "description": "inline blocks network assets. public allows direct public HTTPS images, stylesheets and fonts."
+          },
+          "width": {
+            "type": "integer",
+            "maximum": 4096.0,
+            "minimum": 32.0,
+            "title": "Width",
+            "default": 1200,
+            "description": "Viewport width in CSS pixels."
+          },
+          "height": {
+            "type": "integer",
+            "maximum": 4096.0,
+            "minimum": 32.0,
+            "title": "Height",
+            "default": 630,
+            "description": "Viewport height in CSS pixels."
+          },
+          "device_scale_factor": {
+            "type": "integer",
+            "maximum": 2.0,
+            "minimum": 1.0,
+            "title": "Device Scale Factor",
+            "description": "Omit for adaptive scaling. BASIC uses 1. PRO prefers 2 and falls back to 1 to fit the pixel limit. Explicit values are never changed."
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "jpeg",
+              "png",
+              "webp"
+            ],
+            "title": "Format",
+            "default": "webp"
+          },
+          "quality": {
+            "title": "Quality",
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "nullable": true,
+            "description": "JPEG or WebP only. Defaults to 85."
+          },
+          "transparent": {
+            "type": "boolean",
+            "title": "Transparent",
+            "default": false,
+            "description": "Available for PNG and WebP only."
+          },
+          "full_page": {
+            "type": "boolean",
+            "title": "Full Page",
+            "default": false,
+            "description": "Capture the whole layout within plan pixel limits and 16000 pixels per side."
+          },
+          "html": {
+            "type": "string",
+            "maxLength": 524288,
+            "minLength": 1,
+            "title": "Html",
+            "description": "Static HTML. UTF-8 limit 128 KiB on BASIC or 512 KiB otherwise. No page navigation or script execution."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "html"
+        ],
+        "title": "HtmlImage"
+      },
+      "HtmlPdf": {
+        "properties": {
+          "output": {
+            "type": "string",
+            "enum": [
+              "binary",
+              "json"
+            ],
+            "title": "Output",
+            "default": "binary",
+            "description": "Return the file directly or wrap it in Base64 JSON. The 5 MiB limit includes JSON overhead."
+          },
+          "strict_resources": {
+            "type": "boolean",
+            "title": "Strict Resources",
+            "default": false,
+            "description": "Reject detected resource failures with 422. Otherwise inspect X-Doc-Warnings or warnings."
+          },
+          "resource_mode": {
+            "type": "string",
+            "enum": [
+              "inline",
+              "public"
+            ],
+            "title": "Resource Mode",
+            "default": "public",
+            "description": "inline blocks network assets. public allows direct public HTTPS images, stylesheets and fonts."
+          },
+          "paper_format": {
+            "type": "string",
+            "enum": [
+              "A3",
+              "A4",
+              "A5",
+              "Letter",
+              "Legal"
+            ],
+            "title": "Paper Format",
+            "default": "A4",
+            "description": "Omit when specifying both custom dimensions."
+          },
+          "landscape": {
+            "type": "boolean",
+            "title": "Landscape",
+            "default": false
+          },
+          "print_background": {
+            "type": "boolean",
+            "title": "Print Background",
+            "default": true
+          },
+          "margin": {
+            "type": "integer",
+            "maximum": 40.0,
+            "minimum": 0.0,
+            "title": "Margin",
+            "description": "mm",
+            "default": 12
+          },
+          "header_html": {
+            "type": "string",
+            "maxLength": 4096,
+            "title": "Header Html",
+            "default": "",
+            "description": "Simple HTML. Scripts and remote assets are disabled."
+          },
+          "footer_html": {
+            "type": "string",
+            "maxLength": 4096,
+            "title": "Footer Html",
+            "default": "",
+            "description": "Simple HTML. Use a span with class pageNumber for page numbers."
+          },
+          "width_mm": {
+            "title": "Width Mm",
+            "type": "integer",
+            "maximum": 500.0,
+            "minimum": 100.0,
+            "nullable": true,
+            "description": "Set with height_mm, without paper_format."
+          },
+          "height_mm": {
+            "title": "Height Mm",
+            "type": "integer",
+            "maximum": 500.0,
+            "minimum": 100.0,
+            "nullable": true,
+            "description": "Set with width_mm, without paper_format."
+          },
+          "html": {
+            "type": "string",
+            "maxLength": 524288,
+            "minLength": 1,
+            "title": "Html",
+            "description": "Static HTML. UTF-8 limit 128 KiB on BASIC or 512 KiB otherwise. No page navigation or script execution."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "html"
+        ],
+        "title": "HtmlPdf"
+      },
+      "TemplateImage": {
+        "properties": {
+          "output": {
+            "type": "string",
+            "enum": [
+              "binary",
+              "json"
+            ],
+            "title": "Output",
+            "default": "binary",
+            "description": "Return the file directly or wrap it in Base64 JSON. The 5 MiB limit includes JSON overhead."
+          },
+          "strict_resources": {
+            "type": "boolean",
+            "title": "Strict Resources",
+            "default": false,
+            "description": "Reject detected resource failures with 422. Otherwise inspect X-Doc-Warnings or warnings."
+          },
+          "resource_mode": {
+            "type": "string",
+            "enum": [
+              "inline",
+              "public"
+            ],
+            "title": "Resource Mode",
+            "default": "public",
+            "description": "inline blocks network assets. public allows direct public HTTPS images, stylesheets and fonts."
+          },
+          "width": {
+            "type": "integer",
+            "maximum": 4096.0,
+            "minimum": 32.0,
+            "title": "Width",
+            "default": 1200,
+            "description": "Viewport width in CSS pixels."
+          },
+          "height": {
+            "type": "integer",
+            "maximum": 4096.0,
+            "minimum": 32.0,
+            "title": "Height",
+            "default": 630,
+            "description": "Viewport height in CSS pixels."
+          },
+          "device_scale_factor": {
+            "type": "integer",
+            "maximum": 2.0,
+            "minimum": 1.0,
+            "title": "Device Scale Factor",
+            "description": "Omit for adaptive scaling. BASIC uses 1. PRO prefers 2 and falls back to 1 to fit the pixel limit. Explicit values are never changed."
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "jpeg",
+              "png",
+              "webp"
+            ],
+            "title": "Format",
+            "default": "webp"
+          },
+          "quality": {
+            "title": "Quality",
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "nullable": true,
+            "description": "JPEG or WebP only. Defaults to 85."
+          },
+          "transparent": {
+            "type": "boolean",
+            "title": "Transparent",
+            "default": false,
+            "description": "Available for PNG and WebP only."
+          },
+          "full_page": {
+            "type": "boolean",
+            "title": "Full Page",
+            "default": false,
+            "description": "Capture the whole layout within plan pixel limits and 16000 pixels per side."
+          },
+          "template": {
+            "type": "string",
+            "maxLength": 64,
+            "title": "Template",
+            "enum": [
+              "social-01",
+              "quote-01",
+              "product-01",
+              "notification-01"
+            ]
+          },
+          "data": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Data",
+            "description": "Supply exactly the fields in GET /v1/templates/{id} data_schema. Monetary values use increments of 0.01. For product-01 image: Use a direct HTTPS URL up to 4096 characters or a data:image/ URI up to 65536 UTF-8 bytes including its prefix."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "template",
+          "data"
+        ],
+        "title": "TemplateImage"
+      },
+      "TemplatePdf": {
+        "properties": {
+          "output": {
+            "type": "string",
+            "enum": [
+              "binary",
+              "json"
+            ],
+            "title": "Output",
+            "default": "binary",
+            "description": "Return the file directly or wrap it in Base64 JSON. The 5 MiB limit includes JSON overhead."
+          },
+          "strict_resources": {
+            "type": "boolean",
+            "title": "Strict Resources",
+            "default": false,
+            "description": "Reject detected resource failures with 422. Otherwise inspect X-Doc-Warnings or warnings."
+          },
+          "resource_mode": {
+            "type": "string",
+            "enum": [
+              "inline",
+              "public"
+            ],
+            "title": "Resource Mode",
+            "default": "public",
+            "description": "inline blocks network assets. public allows direct public HTTPS images, stylesheets and fonts."
+          },
+          "paper_format": {
+            "type": "string",
+            "enum": [
+              "A3",
+              "A4",
+              "A5",
+              "Letter",
+              "Legal"
+            ],
+            "title": "Paper Format",
+            "default": "A4",
+            "description": "Omit when specifying both custom dimensions."
+          },
+          "landscape": {
+            "type": "boolean",
+            "title": "Landscape",
+            "default": false
+          },
+          "print_background": {
+            "type": "boolean",
+            "title": "Print Background",
+            "default": true
+          },
+          "margin": {
+            "type": "integer",
+            "maximum": 40.0,
+            "minimum": 0.0,
+            "title": "Margin",
+            "description": "mm",
+            "default": 12
+          },
+          "header_html": {
+            "type": "string",
+            "maxLength": 4096,
+            "title": "Header Html",
+            "default": "",
+            "description": "Simple HTML. Scripts and remote assets are disabled."
+          },
+          "footer_html": {
+            "type": "string",
+            "maxLength": 4096,
+            "title": "Footer Html",
+            "default": "",
+            "description": "Simple HTML. Use a span with class pageNumber for page numbers."
+          },
+          "width_mm": {
+            "title": "Width Mm",
+            "type": "integer",
+            "maximum": 500.0,
+            "minimum": 100.0,
+            "nullable": true,
+            "description": "Set with height_mm, without paper_format."
+          },
+          "height_mm": {
+            "title": "Height Mm",
+            "type": "integer",
+            "maximum": 500.0,
+            "minimum": 100.0,
+            "nullable": true,
+            "description": "Set with width_mm, without paper_format."
+          },
+          "template": {
+            "type": "string",
+            "maxLength": 64,
+            "title": "Template",
+            "enum": [
+              "invoice-01",
+              "receipt-01",
+              "certificate-01",
+              "report-01"
+            ]
+          },
+          "data": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Data",
+            "description": "Supply exactly the fields in GET /v1/templates/{id} data_schema. Monetary values use increments of 0.01."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "template",
+          "data"
+        ],
+        "title": "TemplatePdf"
+      },
+      "TemplateSummary": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "description",
+          "output_type"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "invoice-01",
+              "receipt-01",
+              "certificate-01",
+              "report-01",
+              "social-01",
+              "quote-01",
+              "product-01",
+              "notification-01"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "output_type": {
+            "type": "string",
+            "enum": [
+              "pdf",
+              "image"
+            ]
+          }
+        }
+      },
+      "TemplateDetail": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "description",
+          "output_type",
+          "endpoint",
+          "data_schema",
+          "example_request"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "invoice-01",
+              "receipt-01",
+              "certificate-01",
+              "report-01",
+              "social-01",
+              "quote-01",
+              "product-01",
+              "notification-01"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "output_type": {
+            "type": "string",
+            "enum": [
+              "pdf",
+              "image"
+            ]
+          },
+          "endpoint": {
+            "type": "string",
+            "enum": [
+              "/v1/template-to-pdf",
+              "/v1/template-to-image"
+            ]
+          },
+          "data_schema": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "example_request": {
+            "type": "object",
+            "required": [
+              "template",
+              "data"
+            ],
+            "properties": {
+              "template": {
+                "type": "string"
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "html_endpoint": {
+            "type": "string",
+            "enum": [
+              "/v1/html-to-pdf",
+              "/v1/html-to-image"
+            ],
+            "description": "POST the edited html_example_request here. Included with include_html=true."
+          },
+          "html_example_request": {
+            "description": "Editable static HTML with sample values and layout options. Included with include_html=true.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HtmlPdf"
+              },
+              {
+                "$ref": "#/components/schemas/HtmlImage"
+              }
+            ]
+          }
+        }
+      },
+      "PdfResult": {
+        "type": "object",
+        "required": [
+          "success",
+          "content_type",
+          "size_bytes",
+          "base64",
+          "warnings",
+          "resources",
+          "pages"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "content_type": {
+            "type": "string",
+            "enum": [
+              "application/pdf"
+            ]
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "File size before Base64 encoding."
+          },
+          "base64": {
+            "type": "string",
+            "format": "byte"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "resources": {
+            "type": "object",
+            "required": [
+              "requested",
+              "failed"
+            ],
+            "properties": {
+              "requested": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "failed": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "pages": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "ImageResult": {
+        "type": "object",
+        "required": [
+          "success",
+          "content_type",
+          "size_bytes",
+          "base64",
+          "warnings",
+          "resources",
+          "width",
+          "height"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "content_type": {
+            "type": "string",
+            "enum": [
+              "image/png",
+              "image/jpeg",
+              "image/webp"
+            ]
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "File size before Base64 encoding."
+          },
+          "base64": {
+            "type": "string",
+            "format": "byte"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "resources": {
+            "type": "object",
+            "required": [
+              "requested",
+              "failed"
+            ],
+            "properties": {
+              "requested": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "failed": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "ApiError": {
+        "type": "object",
+        "required": [
+          "success",
+          "error",
+          "message",
+          "retryable",
+          "retry_after",
+          "request_id"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "enum": [
+              false
+            ]
+          },
+          "error": {
+            "type": "string",
+            "example": "PLAN_QUEUE_FULL"
+          },
+          "message": {
+            "type": "string",
+            "example": "Your plan's queue is full. Please retry in 3 seconds."
+          },
+          "retryable": {
+            "type": "boolean",
+            "example": true
+          },
+          "retry_after": {
+            "type": "integer",
+            "minimum": 1,
+            "nullable": true,
+            "description": "Seconds to wait before retrying, or null.",
+            "example": 3
+          },
+          "request_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "AppKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-RapidAPI-Key"
+      },
+      "GatewayHost": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-RapidAPI-Host"
+      }
+    },
+    "responses": {
+      "Error403": {
+        "description": "Forbidden",
+        "headers": {
+          "X-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Error422": {
+        "description": "Unprocessable Content",
+        "headers": {
+          "X-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "Internal Server Error",
+        "headers": {
+          "X-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "Service Unavailable",
+        "headers": {
+          "X-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          },
+          "Retry-After": {
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Error504": {
+        "description": "Gateway Timeout",
+        "headers": {
+          "X-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          },
+          "Retry-After": {
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "Not Found",
+        "headers": {
+          "X-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Error413": {
+        "description": "Content Too Large",
+        "headers": {
+          "X-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Error415": {
+        "description": "Unsupported Media Type",
+        "headers": {
+          "X-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "Too Many Requests",
+        "headers": {
+          "X-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          },
+          "Retry-After": {
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Error502": {
+        "description": "Bad Gateway",
+        "headers": {
+          "X-Request-Id": {
+            "schema": {
+              "type": "string"
+            }
+          },
+          "Retry-After": {
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "AppKey": [],
+      "GatewayHost": []
+    }
+  ],
+  "servers": [
+    {
+      "url": "https://html-to-pdf-and-image.p.rapidapi.com"
+    }
+  ]
+}
