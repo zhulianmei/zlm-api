@@ -12,4 +12,4 @@
 
 ## 1.3
 
-Built-in image cards can return an optional field and suggested trim count on HTTP 422 TEXT_OVERFLOW. See the [JavaScript guide](https://zlmlabs.pages.dev/zlm-api/html-to-pdf-image/text-overflow-quote-card?utm_source=github&utm_medium=referral&utm_campaign=quote_card).
+Built-in image cards can return an optional field and suggested trim count on HTTP 422 TEXT_OVERFLOW. See the [JavaScript guide](https://zlmlabs.com/zlm-api/html-to-pdf-image/text-overflow-quote-card?utm_source=github&utm_medium=referral&utm_campaign=quote_card).

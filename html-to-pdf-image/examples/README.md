@@ -11,7 +11,7 @@ Run the commands below in that directory. Each run replaces matching output file
 
 ## Python · Generate an invoice from JSON
 
-[Python source](invoice.py) · [Sample order](order.json) · [Full tutorial](https://zlmlabs.pages.dev/zlm-api/html-to-pdf-image/python-pdf-invoice-from-json?utm_source=github&utm_medium=referral&utm_campaign=examples)
+[Python source](invoice.py) · [Sample order](order.json) · [Full tutorial](https://zlmlabs.com/zlm-api/html-to-pdf-image/python-pdf-invoice-from-json?utm_source=github&utm_medium=referral&utm_campaign=examples)
 
 With Python 3.9 or later, start with the built-in order.
 
@@ -33,7 +33,7 @@ Refresh the preview. Look for **Harper & Finch** and **USD 71.34**. Each item ha
 
 ## Node.js · Generate an Open Graph image from HTML
 
-[Node.js source](og.mjs) · [Full tutorial](https://zlmlabs.pages.dev/zlm-api/html-to-pdf-image/nodejs-html-to-png-og-image?utm_source=github&utm_medium=referral&utm_campaign=examples)
+[Node.js source](og.mjs) · [Full tutorial](https://zlmlabs.com/zlm-api/html-to-pdf-image/nodejs-html-to-png-og-image?utm_source=github&utm_medium=referral&utm_campaign=examples)
 
 Use Node.js 22 or later. Run the following command and open `og.html` at a window width of at least 1200 pixels.
 
@@ -63,11 +63,11 @@ Choose one command per output.
 | `python3 invoice.py order.json --render` | invoice.pdf | A4, USD 71.34 |
 | `node og.mjs --render` | og.png | 1200 × 630 pixels |
 
-Run `unset RAPIDAPI_KEY` when finished. Keep keys out of committed files, browser code and shared workflow exports. If a request fails, check the [error guide](https://zlmlabs.pages.dev/zlm-api/html-to-pdf-image/consumer#when-something-fails) before retrying. An earlier output file can remain on disk.
+Run `unset RAPIDAPI_KEY` when finished. Keep keys out of committed files, browser code and shared workflow exports. If a request fails, check the [error guide](https://zlmlabs.com/zlm-api/html-to-pdf-image/consumer#when-something-fails) before retrying. An earlier output file can remain on disk.
 
 ## n8n · Check a PDF before attaching it to email
 
-[Download preview JSON](https://zlmlabs.pages.dev/zlm-api/html-to-pdf-image/examples/n8n-invoice-preview.json) · [Inspect workflow](n8n-invoice-preview.json) · [Full tutorial](https://zlmlabs.pages.dev/zlm-api/html-to-pdf-image/n8n-pdf-invoice-email-attachment?utm_source=github&utm_medium=referral&utm_campaign=examples)
+[Download preview JSON](https://zlmlabs.com/zlm-api/html-to-pdf-image/examples/n8n-invoice-preview.json) · [Inspect workflow](n8n-invoice-preview.json) · [Full tutorial](https://zlmlabs.com/zlm-api/html-to-pdf-image/n8n-pdf-invoice-email-attachment?utm_source=github&utm_medium=referral&utm_campaign=examples)
 
 1. Save the preview JSON and choose **Import from File** in n8n. This workflow stops after generating the PDF.
 2. Open **Generate pdf**. Configure a Header Auth credential with header name `X-RapidAPI-Key` and your app key as its value. Check that the host is `html-to-pdf-and-image.p.rapidapi.com`.

@@ -2,7 +2,7 @@
 
 Send static HTML and CSS or JSON data. Get a PDF, PNG, JPEG or WebP file in one response.
 
-[Interactive gallery](https://zlmlabs.pages.dev/zlm-api/html-to-pdf-image/?utm_source=github&utm_medium=referral&utm_campaign=examples) · **[Try on RapidAPI](https://rapidapi.com/lzm-eapi/api/html-to-pdf-and-image)** · [Pricing](https://rapidapi.com/lzm-eapi/api/html-to-pdf-and-image/pricing) · [API guide](consumer.md) · [n8n & Make](workflows.md) · [OpenAPI](openapi.json)
+[Interactive gallery](https://zlmlabs.com/zlm-api/html-to-pdf-image/?utm_source=github&utm_medium=referral&utm_campaign=examples) · **[Try on RapidAPI](https://rapidapi.com/lzm-eapi/api/html-to-pdf-and-image)** · [Pricing](https://rapidapi.com/lzm-eapi/api/html-to-pdf-and-image/pricing) · [API guide](consumer.md) · [n8n & Make](workflows.md) · [OpenAPI](openapi.json)
 
 [![Four PDF documents and four WebP cards generated with the API](gallery/overview.png)](gallery/README.md)
 

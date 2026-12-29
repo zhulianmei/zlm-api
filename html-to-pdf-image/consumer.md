@@ -2,7 +2,7 @@
 
 ## Generate your first image
 
-[View all eight examples](https://zlmlabs.pages.dev/zlm-api/html-to-pdf-image/#gallery) · [Pricing](https://rapidapi.com/lzm-eapi/api/html-to-pdf-and-image/pricing)
+[View all eight examples](https://zlmlabs.com/zlm-api/html-to-pdf-image/#gallery) · [Pricing](https://rapidapi.com/lzm-eapi/api/html-to-pdf-and-image/pricing)
 
 In the Playground, select your subscribed app and open **IMAGE → template_to_image**. Choose JSON under Body, replace the entire body and click **Run** once.
 
@@ -192,7 +192,7 @@ Error codes are case-sensitive. In `INVALID_data.*`, the asterisk represents a f
 | UNKNOWN_TEMPLATE | Refresh the template list and copy the full ID including its suffix. |
 | `INVALID_template` | Use the endpoint from the template detail. A PDF template cannot generate a card. |
 | `INVALID_data` or `INVALID_data.*` | Compare the keys with data_schema. Remove extra fields, supply missing values and send amounts as numbers. Check text and image limits separately. |
-| TEXT_OVERFLOW | Use the optional details.field and details.suggested_trim to suggest an edit. If omitted, shorten the text or change the layout. [Example](https://zlmlabs.pages.dev/zlm-api/html-to-pdf-image/text-overflow-quote-card?utm_source=github&utm_medium=referral&utm_campaign=examples) |
+| TEXT_OVERFLOW | Use the optional details.field and details.suggested_trim to suggest an edit. If omitted, shorten the text or change the layout. [Example](https://zlmlabs.com/zlm-api/html-to-pdf-image/text-overflow-quote-card?utm_source=github&utm_medium=referral&utm_campaign=examples) |
 | PAGE_LIMIT | Shorten the content or adjust the layout. A long certificate name can push the PDF beyond three pages on BASIC. |
 | RESOURCE_FAILED | Check resource_mode. Inline mode blocks remote images. Embed the asset or use an accessible HTTPS source in public mode. Check warnings even on successful responses when strict_resources is off. |
 

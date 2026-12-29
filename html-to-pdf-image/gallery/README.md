@@ -4,7 +4,7 @@
 
 These are outputs from the API using the linked JSON examples. PDF thumbnails show the first page. Each sample uses synthetic data.
 
-[Customization guide](../consumer.md#customize-a-template) · [Interactive gallery](https://zlmlabs.pages.dev/zlm-api/html-to-pdf-image/#gallery)
+[Customization guide](../consumer.md#customize-a-template) · [Interactive gallery](https://zlmlabs.com/zlm-api/html-to-pdf-image/#gallery)
 
 Use **Template JSON** with the template endpoint. For layout changes, edit the standalone HTML and put its contents in the `html` field of **HTML request**. Send that request to `/v1/html-to-pdf` for documents or `/v1/html-to-image` for cards.
 

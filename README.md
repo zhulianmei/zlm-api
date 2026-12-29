@@ -1,8 +1,8 @@
 # ZLM API
 
-[Visit the website](https://zlmlabs.pages.dev/zlm-api/?utm_source=github&utm_medium=referral&utm_campaign=examples) · [Report a problem or request a feature](https://github.com/zhulianmei/zlm-api/issues) · [Changelog](CHANGELOG.md)
+[Visit the website](https://zlmlabs.com/zlm-api/?utm_source=github&utm_medium=referral&utm_campaign=examples) · [Report a problem or request a feature](https://github.com/zhulianmei/zlm-api/issues) · [Changelog](CHANGELOG.md)
 
-## [HTML to PDF and Image](https://zlmlabs.pages.dev/zlm-api/html-to-pdf-image/?utm_source=github&utm_medium=referral&utm_campaign=examples)
+## [HTML to PDF and Image](https://zlmlabs.com/zlm-api/html-to-pdf-image/?utm_source=github&utm_medium=referral&utm_campaign=examples)
 
 Convert HTML and CSS or JSON data into PDF, PNG, JPEG and WebP. Start with an invoice, receipt, certificate or social card.
 
@@ -14,9 +14,9 @@ Preview the Python invoice and Node.js card locally with no API key or package i
 
 | Build | Source | Walkthrough |
 | --- | --- | --- |
-| Itemized PDF invoice from JSON | [Python](html-to-pdf-image/examples/invoice.py) | [Calculate totals and render A4](https://zlmlabs.pages.dev/zlm-api/html-to-pdf-image/python-pdf-invoice-from-json?utm_source=github&utm_medium=referral&utm_campaign=examples) |
-| 1200 × 630 Open Graph image | [Node.js](html-to-pdf-image/examples/og.mjs) | [Convert HTML to PNG](https://zlmlabs.pages.dev/zlm-api/html-to-pdf-image/nodejs-html-to-png-og-image?utm_source=github&utm_medium=referral&utm_campaign=examples) |
-| PDF attachment for email | [n8n workflow](html-to-pdf-image/examples/n8n-invoice-preview.json) | [Check binary data before sending](https://zlmlabs.pages.dev/zlm-api/html-to-pdf-image/n8n-pdf-invoice-email-attachment?utm_source=github&utm_medium=referral&utm_campaign=examples) |
+| Itemized PDF invoice from JSON | [Python](html-to-pdf-image/examples/invoice.py) | [Calculate totals and render A4](https://zlmlabs.com/zlm-api/html-to-pdf-image/python-pdf-invoice-from-json?utm_source=github&utm_medium=referral&utm_campaign=examples) |
+| 1200 × 630 Open Graph image | [Node.js](html-to-pdf-image/examples/og.mjs) | [Convert HTML to PNG](https://zlmlabs.com/zlm-api/html-to-pdf-image/nodejs-html-to-png-og-image?utm_source=github&utm_medium=referral&utm_campaign=examples) |
+| PDF attachment for email | [n8n workflow](html-to-pdf-image/examples/n8n-invoice-preview.json) | [Check binary data before sending](https://zlmlabs.com/zlm-api/html-to-pdf-image/n8n-pdf-invoice-email-attachment?utm_source=github&utm_medium=referral&utm_campaign=examples) |
 
 **[Run the examples and compare previews →](html-to-pdf-image/examples/README.md)**
 
