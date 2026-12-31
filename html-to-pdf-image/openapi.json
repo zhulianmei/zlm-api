@@ -109,7 +109,31 @@
                 "social-01",
                 "quote-01",
                 "product-01",
-                "notification-01"
+                "notification-01",
+                "studio-wave-01",
+                "studio-editorial-01",
+                "studio-orbit-01",
+                "studio-bloom-01",
+                "studio-signal-01",
+                "studio-spotlight-01",
+                "studio-journal-01",
+                "studio-steps-01",
+                "studio-eclipse-01",
+                "studio-poster-01",
+                "studio-stack-01",
+                "studio-focus-01",
+                "studio-sunrise-01",
+                "studio-contours-01",
+                "studio-mosaic-01",
+                "studio-pulse-01",
+                "studio-petals-01",
+                "studio-prism-01",
+                "studio-terrace-01",
+                "studio-arch-01",
+                "studio-swirl-01",
+                "studio-spectrum-01",
+                "studio-horizon-01",
+                "studio-dispatch-01"
               ]
             }
           },
@@ -1078,14 +1102,38 @@
               "social-01",
               "quote-01",
               "product-01",
-              "notification-01"
+              "notification-01",
+              "studio-wave-01",
+              "studio-editorial-01",
+              "studio-orbit-01",
+              "studio-bloom-01",
+              "studio-signal-01",
+              "studio-spotlight-01",
+              "studio-journal-01",
+              "studio-steps-01",
+              "studio-eclipse-01",
+              "studio-poster-01",
+              "studio-stack-01",
+              "studio-focus-01",
+              "studio-sunrise-01",
+              "studio-contours-01",
+              "studio-mosaic-01",
+              "studio-pulse-01",
+              "studio-petals-01",
+              "studio-prism-01",
+              "studio-terrace-01",
+              "studio-arch-01",
+              "studio-swirl-01",
+              "studio-spectrum-01",
+              "studio-horizon-01",
+              "studio-dispatch-01"
             ]
           },
           "data": {
             "additionalProperties": true,
             "type": "object",
             "title": "Data",
-            "description": "Supply exactly the fields in GET /v1/templates/{id} data_schema. Monetary values use increments of 0.01. For product-01 image: Use a direct HTTPS URL up to 4096 characters or a data:image/ URI up to 65536 UTF-8 bytes including its prefix."
+            "description": "Follow the required and optional fields in GET /v1/templates/{id} data_schema. Monetary values use increments of 0.01. Studio designs require headline and accept optional brand, detail, url, style and inline assets. For product-01 image: Use a direct HTTPS URL up to 4096 characters or a data:image/ URI up to 65536 UTF-8 bytes including its prefix."
           }
         },
         "additionalProperties": false,
@@ -1200,7 +1248,7 @@
             "additionalProperties": true,
             "type": "object",
             "title": "Data",
-            "description": "Supply exactly the fields in GET /v1/templates/{id} data_schema. Monetary values use increments of 0.01."
+            "description": "Follow the required and optional fields in GET /v1/templates/{id} data_schema. Monetary values use increments of 0.01."
           }
         },
         "additionalProperties": false,
@@ -1230,7 +1278,31 @@
               "social-01",
               "quote-01",
               "product-01",
-              "notification-01"
+              "notification-01",
+              "studio-wave-01",
+              "studio-editorial-01",
+              "studio-orbit-01",
+              "studio-bloom-01",
+              "studio-signal-01",
+              "studio-spotlight-01",
+              "studio-journal-01",
+              "studio-steps-01",
+              "studio-eclipse-01",
+              "studio-poster-01",
+              "studio-stack-01",
+              "studio-focus-01",
+              "studio-sunrise-01",
+              "studio-contours-01",
+              "studio-mosaic-01",
+              "studio-pulse-01",
+              "studio-petals-01",
+              "studio-prism-01",
+              "studio-terrace-01",
+              "studio-arch-01",
+              "studio-swirl-01",
+              "studio-spectrum-01",
+              "studio-horizon-01",
+              "studio-dispatch-01"
             ]
           },
           "name": {
@@ -1270,7 +1342,31 @@
               "social-01",
               "quote-01",
               "product-01",
-              "notification-01"
+              "notification-01",
+              "studio-wave-01",
+              "studio-editorial-01",
+              "studio-orbit-01",
+              "studio-bloom-01",
+              "studio-signal-01",
+              "studio-spotlight-01",
+              "studio-journal-01",
+              "studio-steps-01",
+              "studio-eclipse-01",
+              "studio-poster-01",
+              "studio-stack-01",
+              "studio-focus-01",
+              "studio-sunrise-01",
+              "studio-contours-01",
+              "studio-mosaic-01",
+              "studio-pulse-01",
+              "studio-petals-01",
+              "studio-prism-01",
+              "studio-terrace-01",
+              "studio-arch-01",
+              "studio-swirl-01",
+              "studio-spectrum-01",
+              "studio-horizon-01",
+              "studio-dispatch-01"
             ]
           },
           "name": {
@@ -1504,6 +1600,37 @@
           "request_id": {
             "type": "string",
             "pattern": "^[0-9a-f]{32}$"
+          },
+          "details": {
+            "type": "object",
+            "description": "Optional for TEXT_OVERFLOW. One measured prefix that fits with the other fields unchanged. Lengths count Unicode code points.",
+            "required": [
+              "field",
+              "current_length",
+              "estimated_fit",
+              "suggested_trim"
+            ],
+            "properties": {
+              "field": {
+                "type": "string",
+                "example": "data.quote"
+              },
+              "current_length": {
+                "type": "integer",
+                "minimum": 2,
+                "example": 380
+              },
+              "estimated_fit": {
+                "type": "integer",
+                "minimum": 1,
+                "example": 300
+              },
+              "suggested_trim": {
+                "type": "integer",
+                "minimum": 1,
+                "example": 80
+              }
+            }
           }
         }
       }

@@ -2,7 +2,7 @@
 
 ## Generate your first image
 
-[View all eight examples](https://zlmlabs.com/zlm-api/html-to-pdf-image/#gallery) · [Pricing](https://rapidapi.com/lzm-eapi/api/html-to-pdf-and-image/pricing)
+[View the original eight examples](https://zlmlabs.com/zlm-api/html-to-pdf-image/#gallery) · [Pricing](https://rapidapi.com/lzm-eapi/api/html-to-pdf-and-image/pricing)
 
 In the Playground, select your subscribed app and open **IMAGE → template_to_image**. Choose JSON under Body, replace the entire body and click **Run** once.
 
@@ -48,13 +48,25 @@ Save the binary PDF and check the amount due, **USD 299.00**. Your app supplies 
 | `product-01` | IMAGE | Product card | `title`, `price`, `currency`, `image` |
 | `notification-01` | IMAGE | Notification card | `title`, `message`, `status` |
 
+## Studio designs
+
+Use `GET /v1/templates?output_type=image` to list the 24 Studio designs alongside the original four image templates. Get each design’s fields with `GET /v1/templates/studio-wave-01`. Send this example to `POST /v1/template-to-image`.
+
+```json
+{"template":"studio-wave-01","data":{"headline":"Meet **Forma**","detail":"Built for creative teams","brand":"Forma","url":"forma.studio"},"width":1080,"height":1080,"device_scale_factor":1,"format":"png"}
+```
+
+Only `headline` is required. Use `**words**` for the accent color. Pass optional colors (`bg`, `ink`, `accent`) as six-digit hex values starting with #. Pass `logo` and `photo` as inline base64 PNG, WebP or JPEG data URIs. Both count toward the expanded HTML limit. Use the [Social Card Maker](https://zlmlabs.com/tools/social-card) to export a request with its layout and brand settings. For repeated calls, keep the template ID and replace the text. Text size adapts to available space. Shorten the copy if the response reports TEXT_OVERFLOW. Font availability and line breaks can differ from the browser preview.
+
+## Choose an endpoint
+
 | What do you have? | To make a PDF | To make an image |
 |---|---|---|
 | Fields such as a customer and amount | `POST /v1/template-to-pdf` | `POST /v1/template-to-image` |
 | A template that needs a new layout | Edit its HTML and use `POST /v1/html-to-pdf` | Edit its HTML and use `POST /v1/html-to-image` |
 | Your own HTML and CSS | `POST /v1/html-to-pdf` | `POST /v1/html-to-image` |
 
-[Browse eight sample files and requests](gallery/README.md) · [Use n8n or Make](workflows.md) · [Check commercial use terms](terms.md)
+[Browse all sample files and requests](gallery/README.md) · [Use n8n or Make](workflows.md) · [Check commercial use terms](terms.md)
 
 For line items, see the [itemized HTML invoice](examples/html-to-pdf.json). Calculate totals in your app. The example prints two rows, 10% tax and a USD 328.90 total on A4 with 18 mm margins and no external assets.
 

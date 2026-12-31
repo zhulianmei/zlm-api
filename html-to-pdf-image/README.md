@@ -6,7 +6,7 @@ Send static HTML and CSS or JSON data. Get a PDF, PNG, JPEG or WebP file in one 
 
 [![Four PDF documents and four WebP cards generated with the API](gallery/overview.png)](gallery/README.md)
 
-[Explore all eight requests and files](gallery/README.md) · [Open the invoice PDF](gallery/invoice-01.pdf) · [Edit its HTML](gallery/invoice-01.html)
+[Explore all 32 requests and files](gallery/README.md) · [Open the invoice PDF](gallery/invoice-01.pdf) · [Edit its HTML](gallery/invoice-01.html)
 
 [Try the Python invoice, Node.js Open Graph card and n8n PDF workflow](examples/README.md)
 

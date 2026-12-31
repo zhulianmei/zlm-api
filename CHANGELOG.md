@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-31
+
+- Added 24 Studio image templates with editable HTML, JSON requests and WebP samples. [Browse the designs](html-to-pdf-image/gallery/README.md#studio-designs).
+
 ## 2026-12-23
 
 - Added an interactive gallery with eight sample requests, original files and editable layouts.
